@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Hajims Supermarket Consultant</title>
+  <style>
+    /* --- Global Styles and Reset --- */
+    :root {
+      --primary-red: #D82D39;
+      --secondary-white: #FFFFFF;
+      --text-dark: #333333;
+      --text-light: #f4f4f4;
+      --bg-light: #f9f9f9;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      color: var(--text-dark);
+      background-color: var(--secondary-white);
+    }
+    a { color: var(--primary-red); text-decoration: none; transition: color 0.3s; }
+    a:hover { color: #A3242B; }
+    section { padding: 60px 5%; max-width: 1200px; margin: 0 auto; }
+    h1, h2, h3 { text-align: center; margin-bottom: 20px; }
+
+    /* Header */
+    header {
+      background-color: var(--primary-red);
+      color: var(--secondary-white);
+      padding: 15px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky; top: 0; z-index: 1000;
+    }
+    .logo img { height: 40px; width: auto; display: block; }
+    #main-nav ul { list-style: none; display: flex; }
+    #main-nav li a {
+      color: var(--secondary-white);
+      padding: 10px 15px;
+      display: block;
+      transition: background-color 0.3s;
+    }
+    #main-nav li a:hover { background-color: rgba(255, 255, 255, 0.2); }
+    .menu-toggle { display: none; }
+
+    /* Hero Section */
+    .hero-section {
+      background: var(--bg-light);
+      color: var(--text-dark);
+      text-align: center;
+      padding: 100px 5%;
+    }
+    .hero-section h1 { font-size: 2.5em; color: var(--primary-red); }
+    .cta-button {
+      display: inline-block;
+      background-color: var(--primary-red);
+      color: var(--secondary-white);
+      padding: 12px 25px;
+      border: none; border-radius: 5px;
+      margin-top: 20px;
+      font-weight: bold; text-transform: uppercase;
+      cursor: pointer; transition: background-color 0.3s;
+    }
+    .cta-button:hover { background-color: #A3242B; }
+
+    /* Services & extra sections */
+    .service-list {
+      display: flex; flex-wrap: wrap; gap: 20px;
+      justify-content: center; margin-top: 30px;
+    }
+    .service-item {
+      background-color: var(--bg-light);
+      padding: 25px;
+      border-left: 5px solid var(--primary-red);
+      border-radius: 5px;
+      flex-basis: 45%; min-width: 300px;
+      text-align: left;
+    }
+    .service-item h3 { color: var(--primary-red); margin-bottom: 10px; }
+
+    /* Contact */
+    .contact-section form {
+      max-width: 500px; margin: 20px auto 0;
+      display: flex; flex-direction: column; gap: 15px;
+    }
+    .contact-info { text-align: center; margin-bottom: 30px; }
+    .contact-section input,
+    .contact-section textarea {
+      padding: 10px; border: 1px solid #ccc;
+      border-radius: 4px; width: 100%;
+    }
+
+    /* Footer */
+    footer {
+      background-color: var(--text-dark);
+      color: var(--text-light);
+      text-align: center;
+      padding: 20px;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: block; background: none; border: none;
+        color: var(--secondary-white); font-size: 1.8em; cursor: pointer;
+      }
+      #main-nav {
+        display: none; width: 100%; position: absolute;
+        top: 55px; left: 0; background-color: var(--primary-red);
+      }
+      #main-nav.active { display: block; }
+      #main-nav ul { flex-direction: column; padding: 10px 0; }
+      #main-nav li a {
+        padding: 15px 5%;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+      }
+      .service-list { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <img src=https://i.postimg.cc/NGyC7Lkf/20251005-110023.png
+ alt="Hajims Consultancy Logo">
+    </div>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="main-nav">&#9776;</button>
+    <nav id="main-nav">
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#case-studies">Case Studies</a></li>
+        <li><a href="#testimonials">Testimonials</a></li>
+        <li><a href="#blog">Blog</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#team">Team</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section id="home" class="hero-section">
+      <h1>Expert Solutions for Supermarket Growth</h1>
+      <p>We transform operational challenges into profitable opportunities for your retail business.</p>
+      <a href="#services" class="cta-button">Explore Our Consulting Services</a>
+    </section>
+
+    <!-- About -->
+    <section id="about">
+      <h2>About Hajims Consultancy</h2>
+      <p>Hajims Supermarket Consultant is a dedicated partner for grocery and retail businesses, focusing on helping supermarkets achieve sustainable growth.</p>
+      <p>We provide hands-on support, tailored strategies, and practical solutions that can be implemented immediately. With deep expertise in supermarket operations, supply chain, and HR management, our team ensures measurable improvements.</p>
+      <p>Whether small stores or large chains, we build strong, lasting relationships to create thriving retail environments.</p>
+    </section>
+
+  <!-- Services -->
+    <section id="services">
+      <h2>Our Core Services</h2>
+      <div class="service-list">
+        <div class="service-item">
+          <h3>Operational Audits & Efficiency</h3>
+          <p>Analysis of workflows, store layout optimization, and cost-cutting strategies while increasing productivity.</p>
+        </div>
+        <div class="service-item">
+          <h3>Inventory & Supply Chain</h3>
+          <p>Smart inventory systems, supplier negotiations, and end-to-end supply chain tracking.</p>
+        </div>
+        <div class="service-item">
+          <h3>Pricing & Merchandising</h3>
+          <p>Tailored pricing strategies, dynamic promotions, and merchandising plans to boost sales.</p>
+        </div>
+        <div class="service-item">
+          <h3>Staff Training & HR Solutions</h3>
+          <p>Staff development programs, customer service training, HR compliance, and retention strategies.</p>
+        </div>
+        <div class="service-item">
+          <h3>Technology Integration</h3>
+          <p>POS systems, self-checkout solutions, retail software, and digital tools for modern retail.</p>
+        </div>
+        <div class="service-item">
+          <h3>Marketing & Customer Loyalty</h3>
+          <p>Loyalty programs, digital marketing campaigns, and community engagement to retain customers.</p>
+        </div>
+      </div>
+    </section>
+   <!-- Case Studies -->
+    <section id="case-studies">
+      <h2>Case Studies</h2>
+      <div class="service-list">
+        <div class="service-item">
+          <h3>Local Grocery Chain</h3>
+          <p>Reduced inventory waste by 25% and increased sales by redesigning store layout and optimizing staff shifts.</p>
+        </div>
+        <div class="service-item">
+          <h3>Urban Supermarket</h3>
+          <p>Automated stock tracking and staff scheduling cut shrinkage by 40% and boosted productivity within the first year.</p>
+        </div>
+        <div class="service-item">
+          <h3>Rural Community Market</h3>
+          <p>Implemented affordable supply chain strategies, helping small supermarkets compete with larger chains.</p>
+        </div>
+        <div class="service-item">
+          <h3>Luxury Retail Store</h3>
+          <p>Customer loyalty program and premium merchandising strategy increased returning customers by 50% in 6 months.</p>
+        </div>
+      </div>
+    </section>
+    <!-- Testimonials -->
+    <section id="testimonials">
+      <h2>What Our Clients Say</h2>
+      <div class="service-list">
+        <div class="service-item">
+          <p>"Hajims Consultancy helped us streamline operations and boost profits. Their advice was practical and tailored to our needs."</p>
+          <strong>- Mr. Ade, Supermarket Owner</strong>
+        </div>
+        <div class="service-item">
+          <p>"Our supply chain was a mess until Hajims stepped in. Now everything runs smoothly and efficiently."</p>
+          <strong>- Mrs. Grace, Retail Manager</strong>
+        </div>
+        <div class="service-item">
+          <p>"The loyalty program they designed for us has been a huge success. Customers love it, and so do we!"</p>
+          <strong>- Ibrahim, Store Director</strong>
+        </div>
+        <div class="service-item">
+          <p>"Professional, reliable, and results-driven. Hajims Consultancy is the best investment we’ve made for our supermarket."</p>
+          <strong>- Fatima, Chain Supervisor</strong>
+        </div>
+        <div class="service-item">
+          <p>"Thanks to their training, our staff is more confident and customer satisfaction has never been higher."</p>
+          <strong>- Chidi, Operations Manager</strong>
+        </div>
+      </div>
+    </section>
+    <!-- Blog -->
+    <section id="blog">
+      <h2>Insights & Resources</h2>
+      <p>Stay ahead in the retail industry with our expert articles.</p>
+      <ul>
+        <li><a href="#">5 Ways to Improve Supermarket Efficiency</a></li>
+        <li><a href="#">The Future of Retail Technology</a></li>
+        <li><a href="#">How to Train Your Staff for Excellent Customer Service</a></li>
+        <li><a href="#">Top 10 Marketing Strategies for Supermarkets</a></li>
+        <li><a href="#">Sustainable Practices in Grocery Retail</a></li>
+      </ul>
+    </section>
+
+<!-- FAQ -->
+    <section id="faq">
+      <h2>Frequently Asked Questions</h2>
+      <div class="service-item">
+        <h3>How do I know if my supermarket needs consultancy?</h3>
+        <p>If you're facing rising costs, low profit margins, or customer service issues, consultancy can help identify solutions.</p>
+      </div>
+      <div class="service-item">
+        <h3>Do you work with small stores?</h3>
+        <p>Yes, we work with supermarkets of all sizes, from single stores to large chains.</p>
+      </div>
+      <div class="service-item">
+        <h3>How long does it take to see results?</h3>
+        <p>Many clients see measurable improvements within the first 3–6 months of working with us.</p>
+      </div>
+      <div class="service-item">
+        <h3>Do you provide staff training?</h3>
+        <p>Yes, we run customized staff training programs focused on customer service, efficiency, and compliance.</p>
+      </div>
+      <div class="service-item">
+        <h3>Can you help with digital tools and software?</h3>
+        <p>Absolutely. We assist in choosing and implementing POS systems, loyalty apps, and supply chain software.</p>
+      </div>
+    </section>
+
+<!-- Team -->
+    <section id="team">
+      <h2>Meet Our Team</h2>
+      <div class="service-list">
+        <div class="service-item">
+          <h3>Abdullahi Faadil Adinoyi</h3>
+          <p>Consultant specializing in supermarket operations, efficiency, and retail strategy development.</p>
+        </div>
+        <div class="service-item">
+          <h3>Hassanat Abdullahi</h3>
+          <p>Expert in HR, staff training, and customer service improvement for retail businesses.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="contact-section">
+      <h2>Get Started Today</h2>
+      <p>Ready to boost your store's performance? Contact us for a free initial consultation.</p>
+      <div class="contact-info">
+        <p><strong>Email:</strong> <a href="mailto:hajimsupconsult@gmail.com">hajimsupconsult@gmail.com</a></p>
+        <p><strong>Phone:</strong> <a href="tel:+2348024488705">08024488705</a>, <a href="tel:+2347064491335">07064491335</a></p>
+      </div>
+      <form id="contactForm" action="https://formspree.io/f/movklvnd" method="POST">
+        <input type="text" name="name" placeholder="Your Name" required>
+        <input type="email" name="email" placeholder="Your Supermarket Email" required>
+        <textarea name="message" placeholder="Tell us about your biggest challenge" required></textarea>
+        <button type="submit" class="cta-button">Request a Consultation</button>
+        <p id="formMessage" style="text-align:center; margin-top:10px;"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Hajims Supermarket Consultant. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Menu toggle
+    const menuToggle = document.querySelector('.menu-toggle');
+    const nav = document.getElementById('main-nav');
+    menuToggle.addEventListener('click', () => {
+      nav.classList.toggle('active');
+      menuToggle.setAttribute('aria-expanded', nav.classList.contains('active'));
+    });
+    document.querySelectorAll('#main-nav a').forEach(link => {
+      link.addEventListener('click', () => {
+        if(nav.classList.contains('active')){
+          nav.classList.remove('active');
+          menuToggle.setAttribute('aria-expanded', false);
+        }
+      });
+    });
+
+    // AJAX Formspree submission
+    const form = document.getElementById('contactForm');
+    const formMessage = document.getElementById('formMessage');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      formMessage.style.color = "black";
+      formMessage.textContent = "Sending...";
+      const formData = new FormData(form);
+      try {
+        const response = await fetch(form.action, {
+          method: form.method,
+          headers: { 'Accept': 'application/json' },
+          body: formData
+        });
+        if(response.ok){
+          formMessage.style.color = "green";
+          formMessage.textContent = "Thank you! Your request has been received. We will contact you soon.";
+          form.reset();
+        } else {
+          formMessage.style.color = "red";
+          formMessage.textContent = "Oops! Something went wrong. Please try again.";
+        }
+      } catch(err){
+        formMessage.style.color = "red";
+        formMessage.textContent = "Error sending form. Please try again later.";
+      }
+    });
+  </script>
+</body>
+</html>
